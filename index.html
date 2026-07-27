@@ -68,6 +68,10 @@ img{max-width:100%;}
 .price{font-weight:700;color:var(--gold);}
 .add-btn{background:var(--brown);color:#fff;border:none;padding:8px 14px;border-radius:4px;font-size:.8rem;cursor:pointer;width:100%;}
 .add-btn:hover{background:var(--gold);}
+.btn-row{display:flex;gap:8px;}
+.btn-row .add-btn, .btn-row .buy-now-btn{flex:1;}
+.buy-now-btn{background:var(--gold);color:#fff;border:none;padding:8px 14px;border-radius:4px;font-size:.8rem;cursor:pointer;width:100%;font-weight:600;}
+.buy-now-btn:hover{background:#b3792f;}
 
 /* TWO COL */
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}
@@ -157,7 +161,10 @@ html{scroll-behavior:smooth;}
           <h3>Signature House Blend</h3>
           <p>Medium roast, notes of caramel &amp; hazelnut</p>
           <p class="price">₹450 / 250g</p>
-          <button class="add-btn" onclick="addToCart('Signature House Blend', 450)">Add to Cart</button>
+          <div class="btn-row">
+            <button class="add-btn" onclick="addToCart('Signature House Blend', 450)">Add to Cart</button>
+            <button class="buy-now-btn" onclick="buyNow('Signature House Blend', 450)">Buy Now</button>
+          </div>
         </div>
       </div>
       <div class="card">
@@ -166,7 +173,10 @@ html{scroll-behavior:smooth;}
           <h3>Classic Café Latte</h3>
           <p>Smooth espresso with steamed milk</p>
           <p class="price">₹180</p>
-          <button class="add-btn" onclick="addToCart('Classic Cafe Latte', 180)">Add to Cart</button>
+          <div class="btn-row">
+            <button class="add-btn" onclick="addToCart('Classic Cafe Latte', 180)">Add to Cart</button>
+            <button class="buy-now-btn" onclick="buyNow('Classic Cafe Latte', 180)">Buy Now</button>
+          </div>
         </div>
       </div>
       <div class="card">
@@ -175,7 +185,10 @@ html{scroll-behavior:smooth;}
           <h3>Fresh-Baked Pastries</h3>
           <p>Baked daily, paired perfectly with coffee</p>
           <p class="price">₹120</p>
-          <button class="add-btn" onclick="addToCart('Fresh-Baked Pastry', 120)">Add to Cart</button>
+          <div class="btn-row">
+            <button class="add-btn" onclick="addToCart('Fresh-Baked Pastry', 120)">Add to Cart</button>
+            <button class="buy-now-btn" onclick="buyNow('Fresh-Baked Pastry', 120)">Buy Now</button>
+          </div>
         </div>
       </div>
       <div class="card">
@@ -184,7 +197,10 @@ html{scroll-behavior:smooth;}
           <h3>Banana Walnut Loaf</h3>
           <p>Moist banana bread loaded with toasted walnuts</p>
           <p class="price">₹160</p>
-          <button class="add-btn" onclick="addToCart('Banana Walnut Loaf', 160)">Add to Cart</button>
+          <div class="btn-row">
+            <button class="add-btn" onclick="addToCart('Banana Walnut Loaf', 160)">Add to Cart</button>
+            <button class="buy-now-btn" onclick="buyNow('Banana Walnut Loaf', 160)">Buy Now</button>
+          </div>
         </div>
       </div>
     </div>
@@ -364,6 +380,13 @@ function addToCart(name, price){
   cart.push({name, price});
   updateCartUI();
   openCart();
+}
+
+function buyNow(name, price){
+  cart.push({name, price});
+  updateCartUI();
+  openCart();
+  alert('Proceeding to checkout for ' + name + ' (₹' + price + '). This is a demo — no real payment will be processed.');
 }
 
 function removeItem(i){
